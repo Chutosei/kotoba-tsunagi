@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "kotoba-tsunagi",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "kotoba-tsunagi", "database_id": "ff6a7ef5-8453-4b55-9e90-a1a4d5cecc4d" }
+  ],
+  "observability": { "enabled": true }
+}
