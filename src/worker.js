@@ -1,5 +1,5 @@
 // ことばつなぎ: static game + a tiny score API.
-// POST /api/score  {d: 'YYYY-MM-DD', pid: hex id kept in the player's browser, t: 0..5000}
+// POST /api/score  {d: 'YYYY-MM-DD' or 'gYYYY-MM-DD' (げきむず), pid: hex id kept in the player's browser, t: 0..5000}
 //   saves a player's total for a day; only the first total per player and day is kept.
 // GET  /api/dist?d=YYYY-MM-DD
 //   { days: { date: { n, mean } }, hist: [101 counts of totals rounded to 50 points for d] }
@@ -8,7 +8,8 @@ const json = (obj, status = 200, extra = {}) => new Response(JSON.stringify(obj)
   status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...extra },
 });
 const jstToday = (plusDays = 0) => new Date(Date.now() + 9 * 3600e3 + plusDays * 864e5).toISOString().slice(0, 10);
-const validDate = d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d) && d >= START && d <= jstToday(1);
+// a day key is 'YYYY-MM-DD' for the daily set, or 'gYYYY-MM-DD' for that day's げきむず set
+const validDate = d => typeof d === 'string' && /^g?\d{4}-\d{2}-\d{2}$/.test(d) && d.replace(/^g/, '') >= START && d.replace(/^g/, '') <= jstToday(1);
 
 export default {
   async fetch(req, env, ctx) {
